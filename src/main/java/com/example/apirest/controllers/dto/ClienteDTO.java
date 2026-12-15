@@ -7,11 +7,10 @@ import lombok.NoArgsConstructor;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class ProductResponse {
+public class ClienteDTO {
 
-    private String categoria;
-    private String name;
-    private Double precio;
-    private Integer stock;
-    private String codigo;
+    private Long id;
+    private String nombre;
+    private String telefono;
+    private String correo;
 }

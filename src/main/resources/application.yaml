@@ -1,32 +1,30 @@
 spring:
   application:
-    name: ApiRest
+    name: BarberApiRest
+
   datasource:
-    url: jdbc:postgresql://ep-damp-firefly-au60mply-pooler.c-10.us-east-1.aws.neon.tech/neondb
+    url: jdbc:postgresql://ep-cold-mode-ak3ookhr.c-3.us-west-2.aws.neon.tech/neondb?sslmode=require&channel_binding=require
     username: neondb_owner
-    password: npg_tc03YsmZkFDV
+    password: npg_ml1ROpuh0Bbt
     driver-class-name: org.postgresql.Driver
-    jpa:
-      database-platform: org.hibernate.dialect.PostgreSQLDialect
+
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
       hibernate:
-        ddl-auto: update
-      show-sql: true
+        format_sql: true
 
 springdoc:
   swagger-ui:
-    path: /swagger-ui.html # URL para acceder a la UI
-    groups:
-      enabled: true
+    path: /swagger-ui.html
   api-docs:
-    path: /v3/api-docs # URL para la especificación JSON/YAML
-  version: 1.0.0
-  info:
-    title: API de Productos
-    description: Documentación de la API para la gestión de productos.
+    path: /v3/api-docs
+
+info:
+  app:
+    name: API de Barbería
+    description: API REST para la gestión de clientes, barberos, servicios y citas.
     version: 1.0.0
-    contact:
-      name: Tu Nombre
-      email: tu.email@example.com
-    license:
-      name: Apache 2.0
-      url: http://springdoc.org

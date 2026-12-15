@@ -1,6 +1,7 @@
 package com.example.apirest.persistence.entities;
 
 import jakarta.persistence.*;
+import java.math.BigDecimal;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -9,18 +10,14 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 @Entity
-@Table(name = "producto")
-public class Product {
+@Table(name = "servicios")
+public class Servicio {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id")
-    private Integer id;
+    private Long id;
+    private String nombre;
+    private String descripcion;
+    private BigDecimal precio;
 
-    private boolean activo;
-    private String categoria;
-    private String name;
-    private Double precio;
-    private Integer stock;
-    private String codigo;
 }
